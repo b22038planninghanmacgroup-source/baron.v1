@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한맥가족사 경영 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="logo-group">
+      <span class="group-name">Hanmaek Group Management System</span>
+      <span class="main-title">한맥가족사 경영 현황</span>
+    </div>
+    <div class="topbar-right">
+      <select class="ctl" id="year-sel" onchange="applyFilters()"></select>
+      <button class="btn" onclick="loadSample()">샘플 데이터</button>
+      <button class="btn btn-accent" onclick="document.getElementById('file-input').click()">데이터 업로드</button>
+      <input type="file" id="file-input" style="display:none" onchange="handleFile(event)">
+    </div>
+  </header>
+
+  <main class="split-container">
+    <section class="panel" id="panel-left">
+      <div class="panel-header">
+        <h2 class="panel-title">가족사 전체 실적</h2>
+      </div>
+
+      <div id="overview-content" style="display:none; flex-direction:column; gap:24px">
+        <div class="kpi-grid" id="group-kpi"></div>
+
+        <div class="section animate-up">
+          <div class="section-header">
+            <span class="section-title">가족사별 실적 지표</span>
+          </div>
+          <div class="co-grid" id="co-grid"></div>
+        </div>
+
+        <div class="section animate-up">
+          <div class="section-header"><span class="section-title">가족사별 수주잔고 비교</span></div>
+          <div style="height:220px"><canvas id="backlog-chart"></canvas></div>
+        </div>
+
+        <div class="section animate-up">
+          <div class="section-header">
+            <span class="section-title" id="hist-title">전체 장기 경영 추이 (10개년)</span>
+            <div class="tabs">
+              <button class="tab" id="hist-tab-5" onclick="switchHist(5)">5개년</button>
+              <button class="tab on" id="hist-tab-10" onclick="switchHist(10)">10개년</button>
+            </div>
+          </div>
+          <div style="height:240px"><canvas id="history-chart"></canvas></div>
+        </div>
+      </div>
+
+      <div id="overview-empty" class="empty-state" style="text-align:center; padding:100px; color:var(--text-muted)">
+        <h3>데이터를 업로드해 주세요</h3>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-right" style="display:none">
+      <div id="detail-accent" class="detail-header-accent"></div>
+      <div class="panel-header">
+        <h2 class="panel-title">가족사 상세 분석: <span id="sel-co-name">-</span></h2>
+        <button class="btn" onclick="window.close()" style="border-color:var(--accent); color:var(--accent)">화면 닫기</button>
+      </div>
+
+      <div id="detail-content" style="display:flex; flex-direction:column; gap:40px">
+        <div class="kpi-grid" id="co-kpi"></div>
+        <div class="section animate-up">
+          <div class="section-header"><span class="section-title">월간 실적 추이</span></div>
+          <div style="height:400px"><canvas id="trend-chart"></canvas></div>
+        </div>
+        <div class="section animate-up">
+          <div class="section-header">
+            <span class="section-title">데이터 명세</span>
+            <div class="tabs">
+              <button class="tab on" id="tbl-tab-monthly" onclick="switchTableMode('monthly')">월간</button>
+              <button class="tab" id="tbl-tab-quarterly" onclick="switchTableMode('quarterly')">분기별</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="tbl-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
